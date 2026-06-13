@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>请把主动权还给心理障碍人士 — Jim · BSU 心理学院</title>
+<meta name="description" content="身为受疾病折磨的人，'我们'能做些什么？一本关于心理障碍的科普指南——从数据到成因，从自我觉察到与疾病共处，从孤军奋战到社会支持。">
+<style>
+/* ========== CSS 变量 ========== */
+:root {
+  --primary: #1B2A4A;
+  --primary-light: #2C4270;
+  --accent: #E8A850;
+  --accent-light: #F5D098;
+  --accent-dark: #C8892A;
+  --bg: #F8F7F4;
+  --card-bg: #FFFFFF;
+  --text: #2D2B28;
+  --text-light: #6B6760;
+  --text-lighter: #9B9790;
+  --border: #E5E2DD;
+  --shadow: 0 2px 12px rgba(27,42,74,0.06);
+  --shadow-lg: 0 8px 32px rgba(27,42,74,0.10);
+  --radius: 10px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== 全局 ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+
+body {
+  font-family: Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Songti SC', serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.85;
+  font-size: 17px;
+}
+
+/* ========== 阅读进度条 ========== */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), #F0C878);
+  z-index: 1000;
+  transition: width 0.15s linear;
+}
+
+/* ========== 顶部导航栏 ========== */
+.topbar {
+  position: sticky; top: 3px; z-index: 500;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.topbar-inner {
+  max-width: 960px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.topbar-title {
+  font-size: 0.92rem; font-weight: 700; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  white-space: nowrap;
+}
+.topbar-nav {
+  display: flex; gap: 4px; flex-wrap: wrap;
+}
+.topbar-nav a {
+  display: inline-block; padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem; color: var(--text-light);
+  text-decoration: none;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.topbar-nav a:hover, .topbar-nav a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ========== 主内容区 ========== */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ========== Hero ========== */
+.hero {
+  background: linear-gradient(160deg, #0F1B30 0%, #1B2A4A 35%, #1F3358 65%, #162040 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 56px 48px;
+  margin: 36px 0 32px; /* top margin accounts for sticky topbar */
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(232,168,80,0.20) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 40%; bottom: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(232,168,80,0.10) 0%, transparent 60%);
+  border-radius: 50%;
+}
+.hero * { position: relative; z-index: 1; }
+.hero .label {
+  display: inline-block;
+  background: rgba(232,168,80,0.20);
+  color: var(--accent-light);
+  padding: 4px 16px; border-radius: 20px;
+  font-size: 0.82rem; font-weight: 600;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+.hero h1 {
+  font-size: 2.2rem; font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+.hero h1 .highlight {
+  color: var(--accent);
+}
+.hero .subtitle {
+  margin-top: 16px;
+  opacity: 0.78;
+  font-size: 1.08rem;
+  max-width: 640px;
+  line-height: 1.75;
+}
+.hero .meta {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-top: 24px;
+}
+.hero .meta span {
+  background: rgba(255,255,255,0.12);
+  padding: 5px 16px; border-radius: 20px;
+  font-size: 0.82rem;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* ========== 章节区块 ========== */
+.part-section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  scroll-margin-top: 56px;
+  transition: var(--transition);
+}
+.part-section:hover { box-shadow: var(--shadow-lg); }
+
+.part-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 20px;
+  border-bottom: 2px solid var(--bg);
+}
+.part-badge {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; flex-shrink: 0;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.part-header h2 {
+  font-size: 1.4rem; color: var(--primary);
+  line-height: 1.4;
+}
+.part-header .part-num {
+  font-size: 0.82rem; color: var(--accent-dark);
+  font-weight: 700; letter-spacing: 0.06em;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  display: block;
+}
+
+.part-section h3 {
+  font-size: 1.15rem; color: var(--primary);
+  margin: 28px 0 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+}
+.part-section h3:first-of-type { margin-top: 0; }
+
+.part-section p {
+  margin: 10px 0;
+  color: var(--text);
+  text-align: justify;
+}
+
+.part-section ul, .part-section ol {
+  margin: 12px 0; padding-left: 24px;
+}
+.part-section li {
+  margin: 8px 0;
+  color: var(--text);
+}
+
+/* ========== 数据卡片 ========== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.stat-card {
+  background: linear-gradient(135deg, var(--bg), #F3F0EC);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  text-align: center;
+  border-top: 3px solid var(--accent);
+  transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-card .stat-num {
+  font-size: 2rem; font-weight: 700; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.2;
+}
+.stat-card .stat-num.accent { color: var(--accent-dark); }
+.stat-card .stat-label {
+  font-size: 0.85rem; color: var(--text-light); margin-top: 6px;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.stat-card .stat-source {
+  font-size: 0.72rem; color: var(--text-lighter); margin-top: 2px;
+}
+
+/* ========== 概念卡片 ========== */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.concept-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 22px;
+  border-left: 4px solid var(--accent);
+  transition: var(--transition);
+}
+.concept-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.concept-card h4 {
+  font-size: 1rem; color: var(--primary); margin-bottom: 8px;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.concept-card p {
+  font-size: 0.9rem; color: var(--text-light); line-height: 1.65;
+}
+.concept-card .tag {
+  display: inline-block;
+  background: var(--accent); color: #fff;
+  padding: 2px 10px; border-radius: 12px;
+  font-size: 0.72rem; margin-top: 10px;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 不同颜色变体 */
+.concept-card.variant-genetic  { border-left-color: #7B68AE; }
+.concept-card.variant-genetic .tag { background: #7B68AE; }
+.concept-card.variant-env     { border-left-color: #5D9B9B; }
+.concept-card.variant-env .tag    { background: #5D9B9B; }
+.concept-card.variant-coping  { border-left-color: #D4845A; }
+.concept-card.variant-coping .tag { background: #D4845A; }
+.concept-card.variant-support { border-left-color: #5B8C5A; }
+.concept-card.variant-support .tag { background: #5B8C5A; }
+
+/* ========== 引用块 ========== */
+blockquote.insight {
+  background: linear-gradient(135deg, #FFFBF0, #FFF8E8);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+  font-style: italic;
+  color: #6B5E30;
+}
+blockquote.insight::before {
+  content: '"';
+  font-size: 3rem; color: var(--accent-light);
+  line-height: 0; vertical-align: -0.5em;
+  font-family: Georgia, serif;
+}
+blockquote.insight .attribution {
+  display: block; margin-top: 8px;
+  font-size: 0.82rem; font-style: normal; color: var(--text-lighter);
+}
+
+/* ========== 故事卡片 ========== */
+.story-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.story-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.story-card .story-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.story-card .story-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.story-card h4 {
+  font-size: 1.05rem; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.story-card .story-role {
+  font-size: 0.8rem; color: var(--text-lighter);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.story-card p { font-size: 0.92rem; color: var(--text); }
+
+/* ========== 资源链接卡片 ========== */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.resource-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  text-decoration: none; color: inherit;
+  display: block;
+  cursor: default;
+}
+.resource-card[href]:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+.resource-card .res-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.resource-card h4 {
+  font-size: 0.92rem; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.resource-card .res-desc {
+  font-size: 0.78rem; color: var(--text-light); margin-top: 4px;
+}
+
+/* ========== 参考文献 ========== */
+.ref-section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  scroll-margin-top: 56px;
+}
+.ref-section h2 {
+  font-size: 1.4rem; color: var(--primary);
+  margin-bottom: 24px; padding-bottom: 16px;
+  border-bottom: 2px solid var(--bg);
+}
+.ref-section h3 {
+  font-size: 1rem; color: var(--primary);
+  margin: 24px 0 12px;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.ref-item {
+  padding: 10px 0 10px 36px;
+  text-indent: -36px;
+  font-size: 0.88rem; color: var(--text-light);
+  line-height: 1.7;
+  border-bottom: 1px dotted var(--border);
+}
+.ref-item:last-child { border-bottom: none; }
+.ref-item .ref-num {
+  color: var(--accent-dark); font-weight: 700;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  margin-right: 6px;
+}
+
+/* ========== 页脚 ========== */
+.site-footer {
+  background: var(--primary);
+  color: rgba(255,255,255,0.75);
+  border-radius: 16px;
+  padding: 36px 40px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.site-footer .footer-name {
+  font-size: 1.2rem; font-weight: 700; color: #fff;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.site-footer .footer-affiliation {
+  font-size: 0.88rem; margin-top: 4px; color: var(--accent-light);
+}
+.site-footer .footer-links {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  margin-top: 16px;
+}
+.site-footer .footer-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: var(--transition);
+}
+.site-footer .footer-links a:hover { color: var(--accent); }
+.site-footer .footer-disclaimer {
+  font-size: 0.75rem; margin-top: 20px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+  max-width: 600px; margin-left: auto; margin-right: auto;
+}
+
+/* ========== 返回顶部 ========== */
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: none;
+  font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(232,168,80,0.35);
+  opacity: 0; transform: translateY(20px);
+  transition: var(--transition);
+  z-index: 500;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+/* ========== 分割线装饰 ========== */
+.section-divider {
+  text-align: center; margin: 12px 0; color: var(--accent);
+  font-size: 1.2rem; letter-spacing: 0.4em; opacity: 0.6;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .topbar-inner { padding: 0 16px; }
+  .topbar-nav a { padding: 5px 10px; font-size: 0.76rem; }
+  .main { padding: 0 16px 60px; }
+  .hero { padding: 32px 20px; margin-top: 20px; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero .subtitle { font-size: 0.95rem; }
+  .part-section { padding: 24px 18px; }
+  .ref-section { padding: 24px 18px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .concept-grid { grid-template-columns: 1fr; }
+  .resource-grid { grid-template-columns: repeat(2, 1fr); }
+  .part-header { flex-direction: column; gap: 8px; }
+  .site-footer { padding: 24px 20px; }
+}
+
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.3rem; }
+  .topbar-nav { gap: 2px; }
+  .topbar-nav a { padding: 4px 8px; font-size: 0.72rem; }
+}
+
+/* ========== 打印 ========== */
+@media print {
+  .topbar, .back-to-top, .reading-progress { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .part-section, .ref-section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- 阅读进度条 -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- 顶部导航 -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-title">🧠 把主动权还给心理障碍人士</span>
+    <nav class="topbar-nav">
+      <a href="#part1">一 · 这不是你的错</a>
+      <a href="#part2">二 · 觉察与共处</a>
+      <a href="#part3">三 · 你不是孤军</a>
+      <a href="#part4">四 · 参考文献</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 主内容 -->
+<main class="main">
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="label">📋 心理健康科普</div>
+    <h1>请把<span class="highlight">主动权</span>还给心理障碍人士<br>身为受疾病折磨的人，<span class="highlight">"我们"</span>能做些什么？</h1>
+    <p class="subtitle">
+      心理障碍不是性格缺陷，不是意志薄弱，更不是"想开点"就能解决的问题。
+      这是一份写给每一位正在经历心理困扰的人——以及关心他们的人——的科学指南。
+    </p>
+    <div class="meta">
+      <span>📊 基于 WHO 及最新流行病学数据</span>
+      <span>⏱️ 阅读约 15 分钟</span>
+      <span>🎯 面向公众</span>
+      <span>📅 2026 年 6 月</span>
+    </div>
+  </section>
+
+  <!-- ====== 第一部分 ====== -->
+  <section class="part-section" id="part1">
+    <div class="part-header">
+      <div class="part-badge">一</div>
+      <div>
+        <span class="part-num">PART 1</span>
+        <h2>心理障碍并不罕见！这不是你的错！</h2>
+      </div>
+    </div>
+
+    <h3>全球数据：你绝不孤单</h3>
+    <p>
+      根据世界卫生组织（WHO）发布的《世界心理健康报告》（2022），<strong>全球约每 8 个人中就有 1 人患有心理障碍</strong>——2019 年全球心理障碍患者约为 <strong>9.7 亿人</strong>。换句话说，此刻地球上受心理障碍困扰的人数，比整个欧洲的人口还要多。焦虑障碍和抑郁障碍是全球最常见的两类心理障碍：2019 年，全球约 3.01 亿人患有焦虑障碍，约 2.80 亿人患有抑郁症（其中超过 50% 为女性）。
+    </p>
+    <p>
+      更值得关注的是，COVID-19 大流行使全球抑郁和焦虑障碍的患病率上升了 <strong>25%–28%</strong>（Santomauro et al., 2021, <em>The Lancet</em>）。疫情带来的社交隔离、经济压力、丧失亲人之痛以及不确定性，共同加剧了这场无声的心理健康危机。
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">9.7 亿</div>
+        <div class="stat-label">全球心理障碍患者（2019）</div>
+        <div class="stat-source">WHO, 2022</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent">1/8</div>
+        <div class="stat-label">全球患病比例</div>
+        <div class="stat-source">World Mental Health Report</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3.01 亿</div>
+        <div class="stat-label">焦虑障碍患者</div>
+        <div class="stat-source">GBD 2019</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent">2.80 亿</div>
+        <div class="stat-label">抑郁症患者</div>
+        <div class="stat-source">GBD 2019</div>
+      </div>
+    </div>
+
+    <h3>中国的情况：被低估的严峻现实</h3>
+    <p>
+      由北京大学第六医院黄悦勤教授团队领衔的<strong>中国心理健康调查（CMHS）</strong>发表在 <em>The Lancet Psychiatry</em>（Huang et al., 2019），提供了迄今为止最全面的中国心理障碍流行病学数据：中国<strong>任何一种心理障碍（不包含痴呆）的终生患病率为 16.57%</strong>，12 个月患病率为 9.32%。这意味着中国约有 <strong>2.3 亿人</strong>在一生中某个阶段会经历心理障碍，其中<strong>近 1.3 亿人</strong>在过去一年内符合诊断标准。
+    </p>
+    <p>
+      然而一个令人警醒的数据是：在这些符合诊断标准的人中，<strong>只有约 15% 的人曾寻求过任何形式的专业帮助</strong>，而接受了充分治疗的比例仅为 <strong>0.5%</strong>（Phillips et al., 2009, <em>The Lancet</em>）。这不是个体的问题——这是整个社会意识、医疗服务可及性和文化污名化<strong>共同制造的结构性困境</strong>。
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">16.57%</div>
+        <div class="stat-label">中国心理障碍终生患病率</div>
+        <div class="stat-source">Huang et al., 2019, Lancet Psychiatry</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent">~2.3 亿</div>
+        <div class="stat-label">终生受影响人数</div>
+        <div class="stat-source">CMHS 推算</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">~15%</div>
+        <div class="stat-label">曾寻求专业帮助的比例</div>
+        <div class="stat-source">Phillips et al., 2009</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent">0.5%</div>
+        <div class="stat-label">获得充分治疗的比例</div>
+        <div class="stat-source">Phillips et al., 2009</div>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      如果你正在经历心理困扰，请首先理解一个基本事实：你并非特例，你并不孤独——你是全球 9.7 亿人、中国 2.3 亿人中的一员。这不是性格的失败，不是道德的缺陷，更不是你"不够坚强"的证据。
+    </blockquote>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>成因（一）：外部环境——你不是活在真空中</h3>
+    <p>
+      大量研究已证实，心理障碍的发生与<strong>环境因素</strong>密切相关。将心理障碍归咎于患者自身是一种根本性的认知错误。以下是被研究反复验证的关键环境风险因素：
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card variant-env">
+        <h4>👶 童年不良经历（ACEs）</h4>
+        <p>Felitti 等人（1998）的经典 ACE 研究发现，童年期经历虐待、忽视或家庭功能障碍的次数与成年后抑郁、焦虑、物质滥用等心理障碍风险呈<b>剂量-反应关系</b>。经历 4 项以上 ACEs 的个体，抑郁风险升高 4.6 倍。</p>
+        <span class="tag">ACE 研究 · Felitti et al., 1998</span>
+      </div>
+      <div class="concept-card variant-env">
+        <h4>💰 社会经济压力</h4>
+        <p>低收入、失业、教育程度低、住房不稳定等社会经济劣势是心理障碍的独立风险因素。Lund 等人（2010）的系统综述表明，<b>贫困与常见心理障碍之间存在双向因果循环</b>——贫困增加患病风险，而患病又加剧贫困。</p>
+        <span class="tag">社会决定因素 · Lund et al., 2010</span>
+      </div>
+      <div class="concept-card variant-env">
+        <h4>🏙️ 社会压力与孤独</h4>
+        <p>长期的社会压力——职场霸凌、学业高压、社会排斥、歧视——会持续激活 HPA 轴（下丘脑-垂体-肾上腺轴），导致皮质醇水平紊乱，进而损害前额叶和海马功能。Cacioppo 等人的研究证明，<b>感知到的社会孤立（孤独感）</b>是抑郁和早逝的有力预测因素。</p>
+        <span class="tag">孤独流行病学 · Cacioppo et al.</span>
+      </div>
+      <div class="concept-card variant-env">
+        <h4>🌍 文化污名与结构性障碍</h4>
+        <p>在中国等东亚文化语境下，心理障碍常被误解为"神经病"或"意志薄弱"，导致患者遭受<b>双重痛苦</b>——疾病的痛苦和污名化的痛苦。Yang 等人（2007）指出，中国文化中的"面子"观念和家族声誉关切会显著<b>延迟求医行为</b>并增加病耻感。</p>
+        <span class="tag">文化精神医学 · Yang et al., 2007</span>
+      </div>
+    </div>
+
+    <h3>成因（二）：遗传与生物学——这是生理疾病，不是道德问题</h3>
+    <p>
+      心理障碍有其坚实的生物学基础。理解这一点至关重要：如果你患有心理障碍，你的大脑正在经历一场<b>真实的生理性变化</b>，就像糖尿病患者胰腺无法正常分泌胰岛素一样真实。
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card variant-genetic">
+        <h4>🧬 遗传度证据</h4>
+        <p>双生子和家系研究一致表明，主要心理障碍均有显著的遗传成分。精神分裂症的遗传度约为 <b>80%</b>（Sullivan et al., 2003），双相障碍约 <b>60–85%</b>，重度抑郁症约 <b>37%</b>（Sullivan et al., 2000）。但遗传≠命运——基因通过与环境交互发挥作用。</p>
+        <span class="tag">行为遗传学</span>
+      </div>
+      <div class="concept-card variant-genetic">
+        <h4>🧪 基因-环境交互（G×E）</h4>
+        <p>Caspi 等人（2003）的里程碑研究发现，<b>5-HTTLPR 基因短等位基因携带者</b>在经历压力性生活事件后，患抑郁症的风险显著高于长等位基因纯合子。这一发现开启了"基因设定敏感范围、环境决定是否触发"的理解范式。</p>
+        <span class="tag">G×E 范式 · Caspi et al., 2003, Science</span>
+      </div>
+      <div class="concept-card variant-genetic">
+        <h4>🔬 神经递质与脑回路异常</h4>
+        <p>心理障碍伴随着明确的神经生物学改变：抑郁症与前额叶皮层活动减退、海马体积缩小（Sheline et al., 2003）、单胺类神经递质系统失调相关；焦虑障碍涉及杏仁核过度激活和前额叶调控不足（Etkin & Wager, 2007）。</p>
+        <span class="tag">神经影像学</span>
+      </div>
+      <div class="concept-card variant-genetic">
+        <h4>🧠 表观遗传学视角</h4>
+        <p>环境经历（创伤、长期压力、营养等）可以通过<b>DNA 甲基化、组蛋白修饰</b>等表观遗传机制改变基因表达，而这些改变有时甚至可以跨代传递。Meaney 等人的大鼠研究表明，母鼠的舔舐行为通过表观遗传途径<b>永久性地影响</b>后代应激反应。</p>
+        <span class="tag">表观遗传 · Meaney et al.</span>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      心理障碍是基因与环境交织的产物——就像大多数慢性疾病一样。没有人会因为得了哮喘而责备自己的为人，那么，为什么要因为得了抑郁症而责备自己呢？<span class="attribution">——改写自 Johann Hari，《Lost Connections》</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 第二部分 ====== -->
+  <section class="part-section" id="part2">
+    <div class="part-header">
+      <div class="part-badge">二</div>
+      <div>
+        <span class="part-num">PART 2</span>
+        <h2>如何觉察自己的异常？确定自己的病之后，该如何与疾病共处</h2>
+      </div>
+    </div>
+
+    <h3>第一步：识别预警信号——什么时候需要认真对待？</h3>
+    <p>
+      几乎每个人都会在某个阶段经历情绪低落、焦虑或睡眠不佳。但<b>当这些变化在强度、持续时间和对功能的影响上超出了正常波动范围</b>时，就可能意味着需要关注了。以下是一些值得认真对待的预警信号：
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card variant-env">
+        <h4>⏰ 持续时间异常</h4>
+        <p>情绪低落、兴趣丧失、或过度担忧持续超过 <b>2 周</b>，且在大部分时间里都存在。短暂的情绪波动是正常的，但持续两周以上的功能性改变需要引起重视。</p>
+      </div>
+      <div class="concept-card variant-env">
+        <h4>📉 功能显著受损</h4>
+        <p>无法正常完成工作/学业任务、回避社交、个人卫生忽视、日常起居困难。当你发现自己<b>"做不了以前能做的事"</b>时，这是一个清晰的警示信号。</p>
+      </div>
+      <div class="concept-card variant-env">
+        <h4>💤 生物节律紊乱</h4>
+        <p>持续失眠或过度嗜睡、食欲显著改变（剧增或剧减）、<b>早醒且无法再次入睡</b>——后者是抑郁障碍最具特征性的生物学标志之一。</p>
+      </div>
+      <div class="concept-card variant-env">
+        <h4>🧠 认知功能改变</h4>
+        <p>注意力无法集中、记忆力明显下降、决策困难，甚至感受到<b>"思维变慢"或"脑雾"</b>。这些认知症状常被误认为"懒"或"不够努力"。</p>
+      </div>
+    </div>
+
+    <h3>第二步：寻求专业诊断——把"猜测"变成"确认"</h3>
+    <p>
+      当你觉察到上述信号，下一步不是自我诊断，也不是在网上搜索症状后陷入恐慌——而是<b>寻求专业评估</b>。在精神科或临床心理科，医生/心理治疗师会：
+    </p>
+    <ul>
+      <li><strong>临床访谈：</strong>使用 DSM-5-TR 或 ICD-11 诊断标准进行结构化评估</li>
+      <li><strong>心理测评量表：</strong>如 PHQ-9（抑郁筛查）、GAD-7（焦虑筛查）、SCL-90 等</li>
+      <li><strong>躯体检查：</strong>排除甲状腺功能异常、维生素缺乏等可能引起类似症状的生理病因</li>
+      <li><strong>鉴别诊断：</strong>确认是否存在共病（如抑郁合并焦虑），这对制定治疗方案至关重要</li>
+    </ul>
+    <p>
+      在中国大陆，你可以通过<strong>三甲医院精神科/心理科</strong>或<strong>精神卫生中心（专科医院）</strong>获得诊断。此外，一些城市已开设<strong>社区心理健康服务中心</strong>，提供更具可及性的首诊评估。
+    </p>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>第三步：与疾病长期共处——一场马拉松，而非短跑</h3>
+    <p>
+      接受诊断不是终点，而是重新认识自己的起点。与心理障碍共处是一场<b>需要策略、耐心和自我慈悲</b>的长期努力。以下是根据循证研究和临床共识整理的共处策略：
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card variant-coping">
+        <h4>💊 规范治疗：遵医嘱是第一步</h4>
+        <p>对于中重度抑郁、双相障碍、精神分裂症等，药物治疗是循证指南推荐的一线方案。SSRI 类抗抑郁药（如舍曲林、艾司西酞普兰）起效需要 <b>2–4 周</b>，擅自停药可能导致撤药反应和复发。Cipriani 等人（2018, <em>The Lancet</em>）对 522 项 RCT 的网络荟萃分析确认了 21 种抗抑郁药的有效性，但强调疗效存在个体差异——<b>找到适合自己的药和剂量需要耐心</b>。</p>
+        <span class="tag">药物治疗 · Cipriani et al., 2018</span>
+      </div>
+      <div class="concept-card variant-coping">
+        <h4>🗣️ 心理治疗：重建认知与行为模式</h4>
+        <p>CBT（认知行为疗法）拥有最广泛的经验支持。Hofmann 等人（2012）的元分析涵盖了 269 项研究，证实 CBT 对焦虑障碍、抑郁障碍、PTSD 等均有<b>中等至大效应量</b>的改善。对于创伤相关障碍，EMDR（眼动脱敏与再加工）被 WHO 推荐为一线心理治疗。关键是找到<b>你信任且匹配的治疗师</b>。</p>
+        <span class="tag">心理治疗 · Hofmann et al., 2012</span>
+      </div>
+      <div class="concept-card variant-coping">
+        <h4>🏃 生活方式作为治疗：被低估的杠杆</h4>
+        <p><b>运动</b>：Schuch 等人（2016）的元分析显示，运动对抑郁有显著抗抑郁效应（SMD = -1.11），相当于中等至强效的治疗手段。<b>睡眠</b>：CBT-I（失眠认知行为治疗）是慢性失眠的首选方案，优于药物。<b>营养</b>：SMILES 试验（Jacka et al., 2017）首次通过 RCT 证明，<b>改良地中海饮食可显著减轻中重度抑郁症状</b>。</p>
+        <span class="tag">生活方式医学</span>
+      </div>
+      <div class="concept-card variant-coping">
+        <h4>🧘 自我管理与监控：掌握自己的节奏</h4>
+        <p>建立<b>情绪日志</b>记录每日状态；识别自己的<b>"触发因素"</b>（特定场景、季节、人际冲突）；制定<b>危机应对预案</b>（包括紧急联系人、应对步骤）；学习<b>正念技术</b>以降低反刍思维——Goldberg 等人（2018）的元分析确认正念干预对多种心理障碍具有稳健效果。</p>
+        <span class="tag">自我管理</span>
+      </div>
+    </div>
+
+    <h3>复发预防：这是正常的一部分，不是失败</h3>
+    <p>
+      心理障碍具有慢性、复发性特征。以抑郁障碍为例，一次发作后复发风险约 <strong>50%</strong>，两次发作后约 <strong>70%</strong>，三次发作后约 <strong>90%</strong>（American Psychiatric Association, 2022）。但复发不是治疗失败——它是疾病自然病程的一部分，就像高血压患者即使血压波动也不代表"管理失败"。关键在于：
+    </p>
+    <ul>
+      <li><strong>坚持维持期治疗：</strong>即使症状缓解，也应按照医嘱继续维持治疗至少 6–12 个月</li>
+      <li><strong>学会识别早期预警信号：</strong>每个人复发的前兆不同——可能是睡眠开始变差、开始回避电话、或者脑子里出现"熟悉的负面声音"</li>
+      <li><strong>建立应急方案：</strong>提前和治疗师/医生商定"如果我出现 XX 症状，我会做 YY"的具体计划</li>
+      <li><strong>不要因为复发而自我谴责：</strong>把复发看作一个信号，而不是一种失败——它告诉你需要调整治疗策略了</li>
+    </ul>
+
+    <blockquote class="insight">
+      恢复不是一条直线。它是一条弯弯曲曲的线，有时会倒退，有时会徘徊——但长期来看，它朝向更稳定的方向。对自己有耐心，是康复的一部分。<span class="attribution">——基于多位康复者的采访</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 第三部分 ====== -->
+  <section class="part-section" id="part3">
+    <div class="part-header">
+      <div class="part-badge">三</div>
+      <div>
+        <span class="part-num">PART 3</span>
+        <h2>你不是在孤军奋战——成功案例与中国社会支持系统</h2>
+      </div>
+    </div>
+
+    <h3>在中国，心理障碍人士可以走出一条属于自己的路</h3>
+    <p>
+      以下案例展示了心理障碍并非人生的终点。许多人在接受规范治疗、建立支持系统后，不仅恢复了功能，而且在各自领域取得了卓越成就。需要说明的是，以下部分案例的细节来自公开报道和自述材料；部分人物为化名，以保护隐私。
+    </p>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon" aria-hidden="true">📖</div>
+        <div>
+          <h4>张进（已故）——从抑郁症患者到心理健康先驱</h4>
+          <span class="story-role">《渡过》系列作者，"渡过"平台创始人</span>
+        </div>
+      </div>
+      <p>
+        张进曾是《财新》杂志的资深记者。2012 年，他在中年时被诊断为抑郁症。在经历了艰难的药物治疗和心理调整后，他将自己的经历写成了《渡过：抑郁症治愈笔记》一书，以患者和媒体人的双重身份提供了罕见的第一人称视角。随后，张进创办了<b>"渡过"心理健康社区</b>，成为中国最有影响力的抑郁症患者互助平台之一，帮助了数以万计的患者和家属。尽管张进于 2022 年因病去世，但他留下的社群至今仍在持续运营，成为许多人的精神支柱。
+      </p>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon" aria-hidden="true">🎙️</div>
+        <div>
+          <h4>崔永元——公开谈论抑郁的先行者</h4>
+          <span class="story-role">前央视主持人，公共知识分子</span>
+        </div>
+      </div>
+      <p>
+        作为中国最具知名度的电视主持人之一，崔永元在 2005 年前后公开了自己患抑郁症的经历。在当年中国社会对心理障碍普遍缺乏认知、甚至充满偏见的背景下，他的公开声明具有<b>破冰意义</b>——第一次让大量中国公众意识到："抑郁症可以发生在一个如此成功的人身上，它是一种疾病，不是性格缺陷。"崔永元后来多次在采访中详细描述了他的治疗过程，包括药物治疗如何帮助他恢复了正常生活。
+      </p>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon" aria-hidden="true">🏃</div>
+        <div>
+          <h4>毛大庆——用奔跑对抗焦虑</h4>
+          <span class="story-role">前万科高级副总裁，优客工场创始人</span>
+        </div>
+      </div>
+      <p>
+        毛大庆在担任万科高级副总裁期间确诊抑郁症，曾连续数月无法正常工作和睡眠。在药物治疗的同时，他开始尝试跑步——从最初的几百米到后来完成了超过 <b>100 场马拉松</b>（包括六大满贯）。毛大庆后来公开表示："跑步不是治愈了我的抑郁症，而是让我<b>学会了与它共存</b>。"他的经历展示了药物治疗与生活方式干预相结合的康复模式具有实际可行性。
+      </p>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-icon" aria-hidden="true">💼</div>
+        <div>
+          <h4>匿名案例：一位双相障碍程序员的职业之路（化名）</h4>
+          <span class="story-role">某互联网公司高级工程师</span>
+        </div>
+      </div>
+      <p>
+        国内某知名互联网公司的高级工程师在大学期间被诊断为双相 II 型障碍。经过两年的药物调整期（碳酸锂+拉莫三嗪联合用药），他找到了稳定的治疗方案。他向公司申请了<b>弹性工作制度和远程办公权限</b>，在轻躁狂期集中完成高强度的开发任务，在抑郁期降低工作量。现在他已在该公司持续工作超过 8 年，成为技术团队的骨干。他的经验表明：<b>适当的职场合理便利（reasonable accommodation）可以让心理障碍人士持续发挥自己的专业能力</b>。
+      </p>
+    </div>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>中国现有的社会支持资源</h3>
+    <p>
+      近年来，中国的心理健康支持体系正在逐步完善。以下是对当前可用资源的一个系统性梳理：
+    </p>
+
+    <div class="resource-grid">
+      <a href="https://www.12320.gov.cn" class="resource-card" target="_blank" rel="noopener">
+        <div class="res-icon">📞</div>
+        <h4>全国心理援助热线</h4>
+        <div class="res-desc">12320-5（公共卫生热线心理专线），部分城市开通了独立的 24 小时危机干预热线</div>
+      </a>
+      <a href="https://www.cmha.org.cn" class="resource-card" target="_blank" rel="noopener">
+        <div class="res-icon">🏛️</div>
+        <h4>中国心理卫生协会</h4>
+        <div class="res-desc">全国性学术团体，提供心理健康科普、专业培训和行业标准制定</div>
+      </a>
+      <div class="resource-card">
+        <div class="res-icon">🏥</div>
+        <h4>三甲医院精神科/心理科</h4>
+        <div class="res-desc">全国县级以上综合医院多已开设精神/心理门诊，提供诊断和药物治疗</div>
+      </div>
+      <div class="resource-card">
+        <div class="res-icon">🏢</div>
+        <h4>精神卫生中心/专科医院</h4>
+        <div class="res-desc">如北京安定医院、北医六院、上海精神卫生中心等，提供全面的精神卫生服务</div>
+      </div>
+      <div class="resource-card">
+        <div class="res-icon">🌐</div>
+        <h4>"渡过"社区</h4>
+        <div class="res-desc">张进创立的抑郁症互助平台，提供线上社群、线下活动和康复课程</div>
+      </div>
+      <div class="resource-card">
+        <div class="res-icon">📱</div>
+        <h4>数字化心理健康平台</h4>
+        <div class="res-desc">如"简单心理"、"壹心理"、"knowyourself"等，提供线上心理咨询、科普内容和自我评估工具</div>
+      </div>
+      <div class="resource-card">
+        <div class="res-icon">🎓</div>
+        <h4>高校心理咨询中心</h4>
+        <div class="res-desc">全国高校普遍设立心理咨询中心，为学生提供免费或低收费的心理咨询服务</div>
+      </div>
+      <div class="resource-card">
+        <div class="res-icon">⚖️</div>
+        <h4>《精神卫生法》（2013）</h4>
+        <div class="res-desc">中国第一部精神卫生专门法律，保障患者自愿住院权、隐私权、反歧视等权益</div>
+      </div>
+    </div>
+
+    <h3>作为"我们"，可以做什么？</h3>
+    <p>
+      重新掌握主动权，不仅是一个个人命题，也是一个集体命题。以下是基于心理障碍康复者经验和学术研究总结的行动框架：
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card variant-support">
+        <h4><span aria-hidden="true">🪞</span> 第一：重新定义"我"</h4>
+        <p>你的诊断只是你的一部分，不是你的全部。你是一个<b>有心理障碍的人</b>——不是一个"病人"。就像一个人有糖尿病，但他首先是<b>一个人</b>，然后才是一个需要管理血糖的人。Corrigan 等人（2009）的研究表明，<b>内化的病耻感</b>比公众污名对康复的阻碍更大。摆脱"我是一个有问题的人"的叙事，转向"我是一个正在应对挑战的人"。</p>
+        <span class="tag">去污名化 · Corrigan et al., 2009</span>
+      </div>
+      <div class="concept-card variant-support">
+        <h4><span aria-hidden="true">📚</span> 第二：成为自己的专家</h4>
+        <p>学习关于你的诊断的科学知识——不是百度上的碎片化信息，而是<b>临床实践指南、Cochrane 系统综述、权威教科书</b>。知识赋予你与医生平等对话的能力。参与共同决策（shared decision-making）而非被动接受医嘱，已被证实能改善治疗依从性和结果（Drake et al., 2010）。</p>
+        <span class="tag">共同决策 · Drake et al., 2010</span>
+      </div>
+      <div class="concept-card variant-support">
+        <h4><span aria-hidden="true">🤝</span> 第三：找到你的"战友"</h4>
+        <p>同伴支持（peer support）是循证康复模式的核心组成部分。Davidson 等人（2012）的系统综述表明，同伴支持可以<b>显著改善希望感、赋权感和生活质量</b>。找到一个或几个人——互助小组、线上社群、或一个信任的朋友——他们理解你经历的过程，不需要你从头解释。</p>
+        <span class="tag">同伴支持 · Davidson et al., 2012</span>
+      </div>
+      <div class="concept-card variant-support">
+        <h4><span aria-hidden="true">🗳️</span> 第四：发出你的声音</h4>
+        <p>当你准备好了，可以考虑<b>用自己的方式讲述自己的故事</b>——对家人、朋友、或在更大的平台上。每一次真实的讲述，都是对污名的一次祛魅。这不仅是帮助他人，也是帮助自己的康复过程：研究表明，<b>叙事身份的重构</b>是心理康复的重要环节（Lysaker & Lysaker, 2010）。</p>
+        <span class="tag">叙事康复 · Lysaker & Lysaker, 2010</span>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      我们需要的不是被"治愈"然后回归"正常"——我们需要的是被看见、被理解、被接纳，然后在这个接纳的空间里，找到属于自己的、有尊严的生活方式。<span class="attribution">——基于康复运动（Recovery Movement）的核心哲学</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 第四部分：参考文献 ====== -->
+  <section class="ref-section" id="part4">
+    <h2>📚 参考文献与推荐阅读</h2>
+
+    <h3>流行病学与公共卫生</h3>
+    <div class="ref-item">
+      <span class="ref-num">[1]</span> World Health Organization. (2022). <em>World Mental Health Report: Transforming Mental Health for All</em>. Geneva: WHO.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[2]</span> GBD 2019 Mental Disorders Collaborators. (2022). Global, regional, and national burden of 12 mental disorders in 204 countries and territories, 1990–2019. <em>The Lancet Psychiatry</em>, 9(2), 137–150.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[3]</span> Santomauro, D. F., Mantilla Herrera, A. M., Shadid, J., et al. (2021). Global prevalence and burden of depressive and anxiety disorders in 204 countries and territories in 2020 due to the COVID-19 pandemic. <em>The Lancet</em>, 398(10312), 1700–1712.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[4]</span> Huang, Y., Wang, Y., Wang, H., et al. (2019). Prevalence of mental disorders in China: a cross-sectional epidemiological study. <em>The Lancet Psychiatry</em>, 6(3), 211–224.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[5]</span> Phillips, M. R., Zhang, J., Shi, Q., et al. (2009). Prevalence, treatment, and associated disability of mental disorders in four provinces in China during 2001–05: an epidemiological survey. <em>The Lancet</em>, 373(9680), 2041–2053.
+    </div>
+
+    <h3>环境与社会因素</h3>
+    <div class="ref-item">
+      <span class="ref-num">[6]</span> Felitti, V. J., Anda, R. F., Nordenberg, D., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults: The Adverse Childhood Experiences (ACE) Study. <em>American Journal of Preventive Medicine</em>, 14(4), 245–258.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[7]</span> Lund, C., Breen, A., Flisher, A. J., et al. (2010). Poverty and common mental disorders in low and middle income countries: A systematic review. <em>Social Science & Medicine</em>, 71(3), 517–528.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[8]</span> Yang, L. H., Kleinman, A., Link, B. G., Phelan, J. C., Lee, S., & Good, B. (2007). Culture and stigma: Adding moral experience to stigma theory. <em>Social Science & Medicine</em>, 64(7), 1524–1535.
+    </div>
+
+    <h3>遗传学与生物学</h3>
+    <div class="ref-item">
+      <span class="ref-num">[9]</span> Sullivan, P. F., Kendler, K. S., & Neale, M. C. (2003). Schizophrenia as a complex trait: Evidence from a meta-analysis of twin studies. <em>Archives of General Psychiatry</em>, 60(12), 1187–1192.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[10]</span> Sullivan, P. F., Neale, M. C., & Kendler, K. S. (2000). Genetic epidemiology of major depression: Review and meta-analysis. <em>American Journal of Psychiatry</em>, 157(10), 1552–1562.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[11]</span> Caspi, A., Sugden, K., Moffitt, T. E., et al. (2003). Influence of life stress on depression: Moderation by a polymorphism in the 5-HTT gene. <em>Science</em>, 301(5631), 386–389.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[12]</span> Sheline, Y. I. (2003). Neuroimaging studies of mood disorder effects on the brain. <em>Biological Psychiatry</em>, 54(3), 338–352.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[13]</span> Etkin, A., & Wager, T. D. (2007). Functional neuroimaging of anxiety: A meta-analysis of emotional processing in PTSD, social anxiety disorder, and specific phobia. <em>American Journal of Psychiatry</em>, 164(10), 1476–1488.
+    </div>
+
+    <h3>治疗方法与循证实践</h3>
+    <div class="ref-item">
+      <span class="ref-num">[14]</span> Cipriani, A., Furukawa, T. A., Salanti, G., et al. (2018). Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder: A systematic review and network meta-analysis. <em>The Lancet</em>, 391(10128), 1357–1366.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[15]</span> Hofmann, S. G., Asnaani, A., Vonk, I. J. J., Sawyer, A. T., & Fang, A. (2012). The efficacy of cognitive behavioral therapy: A review of meta-analyses. <em>Cognitive Therapy and Research</em>, 36(5), 427–440.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[16]</span> Schuch, F. B., Vancampfort, D., Richards, J., Rosenbaum, S., Ward, P. B., & Stubbs, B. (2016). Exercise as a treatment for depression: A meta-analysis adjusting for publication bias. <em>Journal of Psychiatric Research</em>, 77, 42–51.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[17]</span> Jacka, F. N., O'Neil, A., Opie, R., et al. (2017). A randomised controlled trial of dietary improvement for adults with major depression (the 'SMILES' trial). <em>BMC Medicine</em>, 15(1), 23.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[18]</span> Goldberg, S. B., Tucker, R. P., Greene, P. A., et al. (2018). Mindfulness-based interventions for psychiatric disorders: A systematic review and meta-analysis. <em>Clinical Psychology Review</em>, 59, 52–60.
+    </div>
+
+    <h3>康复、互助与去污名化</h3>
+    <div class="ref-item">
+      <span class="ref-num">[19]</span> Corrigan, P. W., Larson, J. E., & Rüsch, N. (2009). Self-stigma and the "why try" effect: Impact on life goals and evidence-based practices. <em>World Psychiatry</em>, 8(2), 75–81.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[20]</span> Davidson, L., Bellamy, C., Guy, K., & Miller, R. (2012). Peer support among persons with severe mental illnesses: A review of evidence and experience. <em>World Psychiatry</em>, 11(2), 123–128.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[21]</span> Drake, R. E., Deegan, P. E., & Rapp, C. (2010). The promise of shared decision making in mental health. <em>Psychiatric Rehabilitation Journal</em>, 34(1), 7–13.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[22]</span> Lysaker, P. H., & Lysaker, J. T. (2010). Narrative structure in psychosis: Schizophrenia and disruptions in the dialogical self. <em>Theory & Psychology</em>, 20(3), 342–364.
+    </div>
+
+    <h3>推荐大众读物</h3>
+    <div class="ref-item">
+      <span class="ref-num">[23]</span> 张进. (2015). 《渡过：抑郁症治愈笔记》. 中国工人出版社.
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[24]</span> Hari, J. (2018). <em>Lost Connections: Uncovering the Real Causes of Depression – and the Unexpected Solutions</em>. Bloomsbury. [中译本：《失去的联系：揭开抑郁症的真正成因与意外解决方案》]
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[25]</span> Solomon, A. (2001). <em>The Noonday Demon: An Atlas of Depression</em>. Scribner. [中译本：《正午之魔：抑郁是你我共有的秘密》]
+    </div>
+    <div class="ref-item">
+      <span class="ref-num">[26]</span> American Psychiatric Association. (2022). <em>Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed., text rev.). APA Publishing.
+    </div>
+  </section>
+
+  <!-- ====== 页脚 ====== -->
+  <footer class="site-footer">
+    <div class="footer-name">Jim · BSU 心理学院</div>
+    <div class="footer-affiliation">把主动权还给心理障碍人士</div>
+    <div class="footer-links">
+      <a href="mailto:yyilai49@gmail.com">📧 yyilai49@gmail.com</a>
+      <a href="https://github.com/yyilai49-droid" target="_blank" rel="noopener">🐙 github.com/yyilai49-droid</a>
+      <a href="https://yyilai49-droid.github.io/mental-health-agency/" target="_blank" rel="noopener">🔗 https://yyilai49-droid.github.io/mental-health-agency/</a>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>免责声明：</strong>本站内容仅供教育和科普目的，不构成医疗建议、诊断或治疗推荐。如果你正在经历心理困扰，请寻求合格的精神科医生或心理治疗师的专业帮助。如果你正在经历自伤或自杀危机，请立即拨打当地心理危机干预热线（全国：12320-5）或前往最近医院的急诊科。你值得被帮助。<br>
+      © 2026 Jim. 本页面以 CC BY-NC 4.0 协议共享——欢迎署名转载，但不用于商业目的。
+    </div>
+  </footer>
+
+</main>
+
+<!-- 返回顶部 -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+/* ========== 阅读进度条 ========== */
+(function() {
+  const bar = document.getElementById('readingProgress');
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+    bar.style.width = progress + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+})();
+
+/* ========== 返回顶部按钮 ========== */
+(function() {
+  const btn = document.getElementById('backToTop');
+  function toggleBtn() {
+    btn.classList.toggle('visible', window.scrollY > 500);
+  }
+  window.addEventListener('scroll', toggleBtn, { passive: true });
+  toggleBtn();
+})();
+
+/* ========== 导航栏高亮当前章节 ========== */
+(function() {
+  const navLinks = document.querySelectorAll('.topbar-nav a');
+  const sections = [];
+  navLinks.forEach(function(link) {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const section = document.getElementById(href.slice(1));
+      if (section) sections.push({ link: link, section: section });
+    }
+  });
+
+  function updateActiveLink() {
+    var currentId = '';
+    var minTop = Infinity;
+    sections.forEach(function(item) {
+      var rect = item.section.getBoundingClientRect();
+      var top = Math.abs(rect.top - 100);
+      if (top < minTop) {
+        minTop = top;
+        currentId = item.section.id;
+      }
+    });
+    navLinks.forEach(function(link) {
+      var href = link.getAttribute('href');
+      if (href === '#' + currentId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+})();
+
+/* ========== 平滑滚动（兼容性增强） ========== */
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    var targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    var target = document.querySelector(targetId);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
